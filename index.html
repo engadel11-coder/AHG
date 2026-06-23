@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adel Scaff-QT">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Adel Scaff-QT</title>
+<link rel="manifest" href="manifest.json">
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #081120;
+    --bg2: #0e1d38;
+    --bg3: #16284a;
+    --accent: #f59e0b;
+    --accent2: #fbbf24;
+    --cyan: #38bdf8;
+    --cyan-dim: rgba(56,189,248,0.14);
+    --steel: #64748b;
+    --text: #e7eef7;
+    --text2: #93a4bb;
+    --green: #10b981;
+    --card: #0f1c34;
+    --border: rgba(120,160,210,0.16);
+    --border-amber: rgba(245,158,11,0.22);
+    --radius: 14px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      linear-gradient(rgba(56,189,248,0.035) 1px, transparent 1px) 0 0 / 30px 30px,
+      linear-gradient(90deg, rgba(56,189,248,0.035) 1px, transparent 1px) 0 0 / 30px 30px,
+      radial-gradient(120% 80% at 50% -10%, #122a4d 0%, var(--bg) 55%);
+    background-attachment: fixed;
+  }
+
+  /* ── SPLASH ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 999;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px;
+    transition: opacity 0.5s ease;
+  }
+  #splash.hide { opacity: 0; pointer-events: none; }
+
+  .splash-icon {
+    width: 110px; height: 110px;
+    background: linear-gradient(135deg, #1e3a5f, #0a1628);
+    border-radius: 28px;
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(245,158,11,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 30px rgba(245,158,11,0.3); }
+    50% { box-shadow: 0 0 60px rgba(245,158,11,0.6); }
+  }
+
+  .splash-icon svg { width: 70px; height: 70px; }
+
+  .splash-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px; font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-align: center;
+  }
+  .splash-sub {
+    font-size: 13px; color: var(--text2);
+    letter-spacing: 1px;
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  .splash-bar {
+    width: 200px; height: 3px;
+    background: var(--bg3);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .splash-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    animation: load 1.5s ease forwards 0.3s;
+  }
+  @keyframes load { to { width: 100%; } }
+
+  /* ── APP ── */
+  #app { display: none; min-height: 100vh; padding-bottom: 80px; }
+  #app.show { display: block; }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .header-row { display: flex; align-items: center; justify-content: space-between; }
+  .header-logo { display: flex; align-items: center; gap: 12px; }
+  .header-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #1e3a5f, #0a1628);
+    border-radius: 10px;
+    border: 1.5px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 15px rgba(245,158,11,0.2);
+  }
+  .header-icon svg { width: 26px; height: 26px; }
+  .header-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--accent); letter-spacing: 1.5px;
+  }
+  .header-text p {
+    font-size: 10px; color: var(--text2);
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-size: 12px; font-weight: 500;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+    color: var(--steel);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); text-shadow: 0 0 16px rgba(245,158,11,0.5); }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .sec-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 2.5px;
+    color: var(--text);
+    text-transform: uppercase;
+    padding: 14px 0 9px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 9px;
+    position: relative;
+  }
+  .sec-title::before {
+    content: ''; width: 4px; height: 17px;
+    background: linear-gradient(180deg, var(--accent), var(--cyan));
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(245,158,11,0.4);
+  }
+
+  /* ── INPUT CARD ── */
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .input-card {
+    background: linear-gradient(160deg, var(--card), #0c1730);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-card:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--border-amber), 0 4px 18px rgba(245,158,11,0.12);
+  }
+  .input-card label {
+    display: block;
+    font-size: 10px; color: var(--cyan);
+    letter-spacing: 1px;
+    font-family: 'Roboto Mono', monospace;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .input-card .input-row {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .input-card input {
+    flex: 1; background: transparent;
+    border: none; outline: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--accent2);
+    width: 100%;
+  }
+  .input-card input::-webkit-outer-spin-button,
+  .input-card input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .input-card .unit {
+    font-size: 11px; color: var(--steel);
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  /* ── CALC BUTTON ── */
+  .calc-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    border: none; border-radius: var(--radius);
+    padding: 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 2px;
+    color: #0a1628;
+    cursor: pointer;
+    margin: 8px 0 20px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(245,158,11,0.3);
+    transition: all 0.15s;
+    -webkit-appearance: none;
+  }
+  .calc-btn:active { transform: scale(0.98); box-shadow: 0 2px 10px rgba(245,158,11,0.2); }
+
+  /* ── QTY TABLE ── */
+  .qty-table {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .qty-row {
+    display: flex; align-items: center;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    gap: 10px;
+  }
+  .qty-row:last-child { border-bottom: none; }
+  .qty-row.header-row-t {
+    background: rgba(245,158,11,0.08);
+    padding: 8px 14px;
+  }
+  .qty-row.header-row-t span {
+    font-size: 10px; font-weight: 500;
+    font-family: 'Roboto Mono', monospace;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .qty-num {
+    width: 22px; height: 22px;
+    background: var(--bg3);
+    border-radius: 6px;
+    font-size: 10px; font-weight: 600;
+    color: var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Roboto Mono', monospace;
+  }
+  .qty-name {
+    flex: 1;
+    font-size: 13px; color: var(--text);
+    font-weight: 400;
+  }
+  .qty-val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--green);
+    min-width: 56px; text-align: right;
+  }
+  .qty-unit {
+    font-size: 10px; color: var(--steel);
+    font-family: 'Roboto Mono', monospace;
+    min-width: 26px;
+  }
+  .qty-val.zero { color: var(--steel); }
+
+  /* ── SUMMARY CARD ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sum-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .sum-card.full { grid-column: 1 / -1; }
+  .sum-card label {
+    font-size: 10px; color: var(--text2);
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .sum-card .slab-val { font-family:'Roboto Mono',monospace; font-size:13px; color:var(--text2); }
+  .sum-card .beam-val { font-family:'Roboto Mono',monospace; font-size:13px; color:var(--text2); }
+  .sum-card .total-val {
+    font-family:'Oswald',sans-serif; font-size:28px; font-weight:700;
+    color: var(--accent);
+  }
+  .sum-card .unit-sm { font-size:11px; color:var(--steel); font-family:'Roboto Mono',monospace; }
+
+  /* ── DERIVED BOX ── */
+  .derived-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 16px;
+  }
+  .derived-item {
+    background: linear-gradient(160deg, var(--bg3), #101f3a);
+    border-radius: 10px; padding: 10px 12px;
+    border: 1px solid rgba(120,160,210,0.08);
+  }
+  .derived-item label { font-size: 9px; color: var(--cyan); opacity:0.8; font-family:'Roboto Mono',monospace; display:block; margin-bottom:3px; text-transform:uppercase; letter-spacing:0.6px; }
+  .derived-item span { font-family:'Oswald',sans-serif; font-size:18px; font-weight:600; color:var(--text); }
+  .derived-item .d-unit { font-size:10px; color:var(--steel); }
+  .derived-item.wide { grid-column: 1 / -1; }
+  .derived-item.wide span { font-size:16px; color:var(--accent2); }
+  .derived-item.check span { font-size:14px; }
+  .derived-item.check.ok span { color: var(--green); }
+  .derived-item.check.bad span { color: #ef4444; }
+  .derived-item.check.ok  { border-color: rgba(16,185,129,0.35); box-shadow: inset 0 0 22px rgba(16,185,129,0.06); }
+  .derived-item.check.bad { border-color: rgba(239,68,68,0.4); }
+
+  /* ── TOWER COMPOSITION BAR (signature) ── */
+  .tower-bar { display:flex; height:30px; border-radius:7px; overflow:hidden; margin-top:9px;
+    border:1px solid rgba(120,160,210,0.18); background:#0a1424; }
+  .tower-seg { display:flex; align-items:center; justify-content:center;
+    font-family:'Roboto Mono',monospace; font-size:9px; font-weight:600; color:#0a1424;
+    white-space:nowrap; overflow:hidden; min-width:0; letter-spacing:0.3px; }
+  .tower-seg.base  { background:linear-gradient(180deg,#fbbf24,#d97706); }
+  .tower-seg.std   { background:linear-gradient(180deg,#60a5fa,#2563eb); color:#eaf2ff; }
+  .tower-seg.head  { background:linear-gradient(180deg,#fbbf24,#d97706); }
+  .tower-seg.plat  { background:linear-gradient(180deg,#34d399,#059669); color:#04231a; }
+  .tower-legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:7px; }
+  .tower-legend b { font-family:'Roboto Mono',monospace; font-size:9px; font-weight:500; color:var(--text2); display:inline-flex; align-items:center; gap:4px; }
+  .tower-legend i { width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  /* ── PROJECT INFO INPUTS ── */
+  .input-card.text input {
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px; font-weight: 500;
+    color: var(--text);
+  }
+  .input-card.text input::placeholder { color: var(--steel); font-weight:400; }
+
+  /* ── SLAB / BEAM SELECTOR PILLS ── */
+  .subsel-row {
+    display:flex; gap:6px; margin-bottom:14px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;
+  }
+  .subsel-row::-webkit-scrollbar { display:none; }
+  .subsel-pill {
+    flex:0 0 auto; cursor:pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 14px;
+    font-family:'Oswald',sans-serif; font-size:13px; font-weight:600;
+    color: var(--steel); letter-spacing:0.5px; white-space:nowrap; transition: all 0.15s;
+  }
+  .subsel-pill.done { border-color: var(--green); color: var(--text2); }
+  .subsel-pill.done::after { content:' ✓'; color: var(--green); }
+  .subsel-pill.active {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color:#0a1628; border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(245,158,11,0.25);
+  }
+  .subsel-pill.active.done::after { color:#0a1628; }
+
+  /* include-in-BOQ chips */
+  .incl-chip.off {
+    opacity:0.45; text-decoration:line-through;
+    background: var(--card); border-color: var(--border); color: var(--steel);
+  }
+  .incl-chip.on { border-color: var(--green); color: var(--text2); box-shadow:0 2px 10px rgba(16,185,129,0.18); }
+  .incl-chip.on::after { content:' ✓'; color: var(--green); }
+
+  /* ── WASTE FACTOR PILLS ── */
+  .waste-row { display:flex; gap:8px; margin-bottom:16px; }
+  .waste-pill {
+    flex:1; text-align:center; cursor:pointer;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 0;
+    font-family:'Oswald',sans-serif; font-size:16px; font-weight:600;
+    color: var(--steel); letter-spacing:1px;
+    transition: all 0.15s;
+  }
+  .waste-pill.active {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color:#0a1628; border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(245,158,11,0.25);
+  }
+
+  /* ── EXPORT BUTTON ── */
+  .calc-btn.export { background: linear-gradient(135deg, var(--green), #059669); color:#04231a; box-shadow:0 4px 20px rgba(16,185,129,0.3); }
+  .calc-btn.export:active { box-shadow:0 2px 10px rgba(16,185,129,0.2); }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 8px 0 12px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    cursor: pointer; padding: 4px;
+    transition: all 0.2s;
+  }
+  .nav-icon { font-size: 20px; opacity: 0.4; transition: all 0.2s; }
+  .nav-label { font-size: 9px; font-family:'Oswald',sans-serif; letter-spacing:1px; color:var(--steel); transition:all 0.2s; }
+  .nav-item.active .nav-icon { opacity: 1; }
+  .nav-item.active .nav-label { color: var(--accent); }
+
+  /* ── SCAFF ICON SVG ── */
+  .scaff-icon-svg { display:block; }
+
+  /* ── INFO PAGE ── */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .info-card h2 { font-family:'Oswald',sans-serif; font-size:22px; color:var(--accent); letter-spacing:2px; margin-bottom:6px; }
+  .info-card p { font-size:13px; color:var(--text2); line-height:1.6; }
+  .info-contact { font-family:'Roboto Mono',monospace; font-size:13px; color:var(--accent2); margin-top:8px; }
+
+  .badge {
+    display: inline-block;
+    background: rgba(245,158,11,0.15);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px; color: var(--accent);
+    font-family:'Roboto Mono',monospace;
+    letter-spacing:1px;
+    margin: 8px 4px 0;
+  }
+
+  .divider { height:1px; background:var(--border); margin:16px 0; }
+
+  /* animate rows in */
+  .qty-row { animation: fadeUp 0.3s ease both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(6px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  input[type=number] { -moz-appearance: textfield; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-icon">
+    <svg class="scaff-icon-svg" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cuplock scaffold vertical standards -->
+      <rect x="12" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+      <rect x="53" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+      <!-- Horizontal ledgers -->
+      <rect x="12" y="14" width="46" height="4" rx="2" fill="#fbbf24"/>
+      <rect x="12" y="32" width="46" height="4" rx="2" fill="#fbbf24"/>
+      <rect x="12" y="50" width="46" height="4" rx="2" fill="#fbbf24"/>
+      <!-- Cuplock rings -->
+      <circle cx="14.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="55.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="14.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="55.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="14.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="55.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+      <!-- Base jacks -->
+      <rect x="9" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+      <rect x="50" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+      <!-- U-heads top -->
+      <rect x="9" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+      <rect x="50" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+    </svg>
+  </div>
+  <div class="splash-title">ADEL SCAFF-QT</div>
+  <div class="splash-sub">ENG. ADEL HASSAN</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-row">
+      <div class="header-logo">
+        <div class="header-icon">
+          <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+            <rect x="53" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+            <rect x="12" y="14" width="46" height="4" rx="2" fill="#fbbf24"/>
+            <rect x="12" y="32" width="46" height="4" rx="2" fill="#fbbf24"/>
+            <rect x="12" y="50" width="46" height="4" rx="2" fill="#fbbf24"/>
+            <circle cx="14.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="55.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="14.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="55.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="14.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="55.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="9" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+            <rect x="50" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+            <rect x="9" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+            <rect x="50" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>ADEL SCAFF-QT</h1>
+          <p>CUPLOCK FORMWORK CALCULATOR</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs" style="margin-top:10px; margin-left:-20px; margin-right:-20px; padding:0 20px;">
+      <div class="tab active" onclick="switchTab('slab')">🏗 SLAB</div>
+      <div class="tab" onclick="switchTab('beam')">🔩 BEAM</div>
+      <div class="tab" onclick="switchTab('summary')">📊 SUMMARY</div>
+      <div class="tab" onclick="switchTab('info')">👤 INFO</div>
+    </div>
+  </div>
+
+  <!-- ══ SLAB PAGE ══ -->
+  <div class="page active" id="page-slab">
+    <div class="subsel-row" id="slab-sel">
+      <div class="subsel-pill active" data-i="0" onclick="selectSlab(0)">SLAB 1</div>
+      <div class="subsel-pill" data-i="1" onclick="selectSlab(1)">SLAB 2</div>
+      <div class="subsel-pill" data-i="2" onclick="selectSlab(2)">SLAB 3</div>
+      <div class="subsel-pill" data-i="3" onclick="selectSlab(3)">SLAB 4</div>
+      <div class="subsel-pill" data-i="4" onclick="selectSlab(4)">SLAB 5</div>
+    </div>
+    <div class="sec-title" id="slab-in-title">SLAB 1 — INPUTS</div>
+
+    <div class="input-grid">
+      <div class="input-card">
+        <label>SLAB LENGTH</label>
+        <div class="input-row">
+          <input type="number" id="s_L" value="50" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>SLAB WIDTH</label>
+        <div class="input-row">
+          <input type="number" id="s_W" value="10" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>HEIGHT (soffit)</label>
+        <div class="input-row">
+          <input type="number" id="s_H" value="4.5" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>GRID LONG G_l</label>
+        <div class="input-row">
+          <input type="number" id="s_Gl" value="1.8" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>GRID SHORT G_s</label>
+        <div class="input-row">
+          <input type="number" id="s_Gs" value="1.2" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>PLATFORM DEPTH</label>
+        <div class="input-row">
+          <input type="number" id="s_plat" value="250" inputmode="decimal">
+          <span class="unit">mm</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calcSlab()">⚡ CALCULATE SLAB</button>
+
+    <div id="slab-derived" style="display:none">
+      <div class="sec-title">AUTO DERIVED</div>
+      <div class="derived-grid">
+        <div class="derived-item"><label>COLUMNS (Ul×Us)</label><span id="d_cols">—</span></div>
+        <div class="derived-item"><label>AREA</label><span id="d_area">—</span> <span class="d-unit">m²</span></div>
+        <div class="derived-item"><label>LEVELS</label><span id="d_lvl">—</span></div>
+        <div class="derived-item"><label>STD/COL</label><span id="d_stdcol">—</span></div>
+        <div class="derived-item"><label>NET SUPPORT H</label><span id="d_net">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item wide"><label>SELECTED STANDARD COMBINATION</label><span id="d_combo">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item"><label>BASE JACK EXT.</label><span id="d_basejack">—</span> <span class="d-unit">mm</span></div>
+        <div class="derived-item"><label>U-HEAD EXT.</label><span id="d_uhead">—</span> <span class="d-unit">mm</span></div>
+        <div class="derived-item"><label>SPIGOTS / LINE</label><span id="d_spig">—</span></div>
+        <div class="derived-item"><label>LEDGER L</label><span id="d_ledL">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item wide check" id="d_tower_box"><label>TOTAL TOWER HEIGHT CHECK</label><span id="d_tower">—</span><div id="d_tower_bar"></div></div>
+      </div>
+    </div>
+
+    <div id="slab-results" style="display:none">
+      <div class="sec-title" id="slab-qty-title">SLAB 1 — QUANTITIES</div>
+      <div class="qty-table" id="slab-qty-table"></div>
+    </div>
+  </div>
+
+  <!-- ══ BEAM PAGE ══ -->
+  <div class="page" id="page-beam">
+    <div class="subsel-row" id="beam-sel">
+      <div class="subsel-pill active" data-i="0" onclick="selectBeam(0)">BEAM 1</div>
+      <div class="subsel-pill" data-i="1" onclick="selectBeam(1)">BEAM 2</div>
+      <div class="subsel-pill" data-i="2" onclick="selectBeam(2)">BEAM 3</div>
+      <div class="subsel-pill" data-i="3" onclick="selectBeam(3)">BEAM 4</div>
+      <div class="subsel-pill" data-i="4" onclick="selectBeam(4)">BEAM 5</div>
+    </div>
+    <div class="sec-title" id="beam-in-title">BEAM 1 — INPUTS</div>
+
+    <div class="input-grid">
+      <div class="input-card">
+        <label>BEAM LENGTH</label>
+        <div class="input-row">
+          <input type="number" id="b_L" value="70" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>HEIGHT (soffit)</label>
+        <div class="input-row">
+          <input type="number" id="b_H" value="9" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>GRID G_l (longitudinal)</label>
+        <div class="input-row">
+          <input type="number" id="b_Gl" value="1.8" inputmode="decimal">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="input-card">
+        <label>PLATFORM DEPTH</label>
+        <div class="input-row">
+          <input type="number" id="b_plat" value="250" inputmode="decimal">
+          <span class="unit">mm</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calcBeam()">⚡ CALCULATE BEAM</button>
+
+    <div id="beam-derived" style="display:none">
+      <div class="sec-title">AUTO DERIVED</div>
+      <div class="derived-grid">
+        <div class="derived-item"><label>TOTAL COLS</label><span id="bd_cols">—</span></div>
+        <div class="derived-item"><label>LEVELS</label><span id="bd_lvl">—</span></div>
+        <div class="derived-item"><label>STD/COL</label><span id="bd_stdcol">—</span></div>
+        <div class="derived-item"><label>N_MAIN SPANS</label><span id="bd_nm">—</span></div>
+        <div class="derived-item"><label>NET SUPPORT H</label><span id="bd_net">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item wide"><label>SELECTED STANDARD COMBINATION</label><span id="bd_combo">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item"><label>BASE JACK EXT.</label><span id="bd_basejack">—</span> <span class="d-unit">mm</span></div>
+        <div class="derived-item"><label>U-HEAD EXT.</label><span id="bd_uhead">—</span> <span class="d-unit">mm</span></div>
+        <div class="derived-item"><label>SPIGOTS / LINE</label><span id="bd_spig">—</span></div>
+        <div class="derived-item"><label>REMAINDER</label><span id="bd_rem">—</span> <span class="d-unit">m</span></div>
+        <div class="derived-item wide check" id="bd_tower_box"><label>TOTAL TOWER HEIGHT CHECK</label><span id="bd_tower">—</span><div id="bd_tower_bar"></div></div>
+      </div>
+    </div>
+
+    <div id="beam-results" style="display:none">
+      <div class="sec-title" id="beam-qty-title">BEAM 1 — QUANTITIES</div>
+      <div class="qty-table" id="beam-qty-table"></div>
+    </div>
+  </div>
+
+  <!-- ══ SUMMARY / BOQ PAGE ══ -->
+  <div class="page" id="page-summary">
+    <div class="sec-title">PROJECT INFORMATION</div>
+    <div class="input-grid">
+      <div class="input-card text" style="grid-column:1/-1">
+        <label>PROJECT NAME</label>
+        <div class="input-row"><input type="text" id="p_name" placeholder="e.g. Mouwasat Hospital Qatif"></div>
+      </div>
+      <div class="input-card text" style="grid-column:1/-1">
+        <label>CLIENT NAME</label>
+        <div class="input-row"><input type="text" id="p_client" placeholder="e.g. Al Rajhi Building & Construction"></div>
+      </div>
+      <div class="input-card text" style="grid-column:1/-1">
+        <label>LOCATION</label>
+        <div class="input-row"><input type="text" id="p_loc" placeholder="e.g. Qatif, Eastern Province"></div>
+      </div>
+      <div class="input-card text">
+        <label>REVISION No.</label>
+        <div class="input-row"><input type="text" id="p_rev" placeholder="R0"></div>
+      </div>
+      <div class="input-card text">
+        <label>DATE</label>
+        <div class="input-row"><input type="date" id="p_date"></div>
+      </div>
+    </div>
+
+    <div class="sec-title" id="incl-title" style="display:none">INCLUDE IN BOQ</div>
+    <div id="incl-chips" class="subsel-row" style="display:none; flex-wrap:wrap; overflow:visible"></div>
+
+    <div class="sec-title">WASTE FACTOR</div>
+    <div class="waste-row">
+      <div class="waste-pill active" data-w="0" onclick="setWaste(0)">0%</div>
+      <div class="waste-pill" data-w="5" onclick="setWaste(5)">5%</div>
+      <div class="waste-pill" data-w="10" onclick="setWaste(10)">10%</div>
+    </div>
+
+    <button class="calc-btn export" onclick="exportBOQ()">📥 EXPORT BOQ (.xlsx)</button>
+
+    <div class="sec-title">MATERIAL SUMMARY</div>
+    <div id="summary-content">
+      <div style="text-align:center; padding:40px 20px; color:var(--steel)">
+        <div style="font-size:40px; margin-bottom:12px">📐</div>
+        <div style="font-family:'Oswald',sans-serif; font-size:14px; letter-spacing:2px">CALCULATE SLAB & BEAM FIRST</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ INFO PAGE ══ -->
+  <div class="page" id="page-info">
+    <div style="display:flex; flex-direction:column; align-items:center; padding:24px 0 16px;">
+      <div class="splash-icon" style="animation:none; box-shadow:0 0 30px rgba(245,158,11,0.2);">
+        <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:70px;height:70px">
+          <rect x="12" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+          <rect x="53" y="8" width="5" height="54" rx="2" fill="#f59e0b"/>
+          <rect x="12" y="14" width="46" height="4" rx="2" fill="#fbbf24"/>
+          <rect x="12" y="32" width="46" height="4" rx="2" fill="#fbbf24"/>
+          <rect x="12" y="50" width="46" height="4" rx="2" fill="#fbbf24"/>
+          <circle cx="14.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="55.5" cy="16" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="14.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="55.5" cy="34" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="14.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="55.5" cy="52" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="9" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+          <rect x="50" y="58" width="11" height="6" rx="1.5" fill="#d97706"/>
+          <rect x="9" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+          <rect x="50" y="6" width="11" height="5" rx="1.5" fill="#d97706"/>
+        </svg>
+      </div>
+      <div style="margin-top:20px; text-align:center;">
+        <div style="font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; color:var(--accent); letter-spacing:2px;">ADEL SCAFF-QT</div>
+        <div style="font-size:12px; color:var(--text2); font-family:'Roboto Mono',monospace; margin-top:4px; letter-spacing:1px;">CUPLOCK FORMWORK QT</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>ENG. ADEL HASSAN</h2>
+      <div class="info-contact">+966 570 933 743</div>
+      <div class="divider"></div>
+      <p style="font-size:12px; color:var(--text2); line-height:1.7;">
+        Quantity Take-Off calculator for Cuplock Formwork systems.<br>
+        Calculates Standards, Ledgers, Jacks, Spigots & Aluminum Beams for Slabs and Beams.
+      </p>
+      <div style="margin-top:12px;">
+        <span class="badge">SLAB QT</span>
+        <span class="badge">BEAM QT</span>
+        <span class="badge">COMBINED</span>
+        <span class="badge">CUPLOCK</span>
+      </div>
+    </div>
+
+    <div class="info-card" style="background:var(--bg3); text-align:left;">
+      <div style="font-family:'Oswald',sans-serif; font-size:12px; color:var(--accent); letter-spacing:2px; margin-bottom:10px;">CALC ENGINE</div>
+      <div style="font-size:11px; color:var(--text2); line-height:2; font-family:'Roboto Mono',monospace;">
+        ▸ Net Support H = Soffit − Platform<br>
+        ▸ Standards: 3.0 / 2.5 / 2.0 / 1.5 / 1.0 m<br>
+        ▸ Min standards → min spigots<br>
+        ▸ Base jack 50–400 · U-head 100–400 mm<br>
+        ▸ Remaining take-up 150–800 mm<br>
+        ▸ Tower check + Excel BOQ export
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ── STANDARD SELECTION — computed, posts: 3.0 / 2.5 / 2.0 / 1.5 / 1.0 m ──
+// H_std (post stack) + jack split are kept identical to the original logic;
+// the post breakdown is solved for the MINIMUM number of standards and now
+// includes the 2.5 m standard (e.g. 6.0 m → 3.0+2.5 instead of 3.0+1.5+1.0).
+// ── Cuplock Standard selection (actual erection practice) ──────────────
+// 1) Net Support Height = Soffit − Platform Depth
+// 2) pick standard combination (min standards → min spigots → max jack take-up)
+// 3) Remaining = Net − Σ Standards   (must be 150–800 mm)
+// 4) split Remaining → Base Jack (50–400) + U-Head (100–400)
+function lookupStd(soffitM, platformMm) {
+  platformMm = (platformMm == null || isNaN(platformMm)) ? 250 : Math.round(platformMm);
+  if (!(soffitM >= 1.4 && soffitM <= 24.0)) return null;
+  const soffitMm = Math.round(soffitM * 1000);
+  const netMm    = soffitMm - platformMm;                  // Net Support Height (mm)
+
+  const REM_MIN = 150, REM_MAX = 800;                      // remaining-height window (mm)
+  const uMin = Math.ceil((netMm - REM_MAX) / 500);         // standard total in 0.5 m units
+  const uMax = Math.floor((netMm - REM_MIN) / 500);
+  if (uMax < 2) return null;                               // not even a 1.0 m standard fits
+
+  // min-standard decomposition for every total, denominations {3.0,2.5,2.0,1.5,1.0} = {6,5,4,3,2}
+  const denom = [6, 5, 4, 3, 2], keys = ['n300','n250','n200','n150','n100'];
+  const best = new Array(uMax + 1).fill(null);
+  best[0] = { c: 0, use: [0,0,0,0,0] };
+  for (let t = 1; t <= uMax; t++)
+    for (let i = 0; i < denom.length; i++) {
+      const d = denom[i];
+      if (t - d >= 0 && best[t - d] && (best[t] === null || best[t - d].c + 1 < best[t].c)) {
+        const use = best[t - d].use.slice(); use[i]++;
+        best[t] = { c: best[t - d].c + 1, use };
+      }
+    }
+
+  // choose: P1 fewest standards → P2 fewest spigots (= count−1, same) → keep jack take-up
+  // generous (lowest standard total) so U-Head can reach erection range, matching site practice.
+  let chosen = null;
+  for (let u = Math.max(uMin, 2); u <= uMax; u++) {
+    if (!best[u]) continue;
+    const rem = netMm - u * 500;
+    if (rem < REM_MIN || rem > REM_MAX) continue;
+    if (chosen === null || best[u].c < chosen.c || (best[u].c === chosen.c && u < chosen.u))
+      chosen = { u, c: best[u].c, use: best[u].use };
+  }
+  if (!chosen) return null;
+
+  const r = chosen.use, std = {};
+  keys.forEach((k, i) => std[k] = r[i]);
+  const count = r.reduce((a, b) => a + b, 0);
+  std.spigot     = Math.max(0, count - 1);
+  std.stdCount   = count;
+  const stdTotalMm = chosen.u * 500;
+  std.stdTotalMm = stdTotalMm;
+  std.stdTotalM  = stdTotalMm / 1000;
+  std.H_std      = stdTotalMm / 10;                        // cm (compatibility)
+  std.platformMm = platformMm;
+  std.netMm      = netMm;
+  std.netM       = netMm / 1000;
+
+  // distribute remaining: Base = lower half (rounded down to 50 mm), U-Head = remainder; clamp
+  const remMm = netMm - stdTotalMm;
+  let base = Math.floor((remMm / 2) / 50) * 50;
+  let uhead = remMm - base;
+  if (uhead > 400) { uhead = 400; base = remMm - 400; }
+  if (base  > 400) { base  = 400; uhead = remMm - 400; }
+  if (base  < 50)  { base  = 50;  uhead = remMm - 50;  }
+  if (uhead < 100) { uhead = 100; base  = remMm - 100; }
+  std.baseJackMm = base;
+  std.uheadMm    = uhead;
+  std.remMm      = remMm;
+  std.baseOk     = base  >= 50  && base  <= 400;
+  std.uheadOk    = uhead >= 100 && uhead <= 400;
+  std.remOk      = remMm >= REM_MIN && remMm <= REM_MAX;
+
+  // tower height check:  Base + Σ Standards + U-Head + Platform = Soffit
+  std.towerH   = (base + stdTotalMm + uhead + platformMm) / 1000;
+  std.targetH  = soffitMm / 1000;
+  std.heightOk = Math.abs(std.towerH - std.targetH) < 0.001;
+
+  const combo = [];
+  for (let i = 0; i < std.n300; i++) combo.push('3.0');
+  for (let i = 0; i < std.n250; i++) combo.push('2.5');
+  for (let i = 0; i < std.n200; i++) combo.push('2.0');
+  for (let i = 0; i < std.n150; i++) combo.push('1.5');
+  for (let i = 0; i < std.n100; i++) combo.push('1.0');
+  std.combo = combo.join(' + ') || '—';
+  return std;
+}
+
+function nearestLedger(v) {
+  const sizes = [1.8,1.6,1.3,1.25,1.2,1.0,0.9,0.8,0.6];
+  for (const s of sizes) { if (v >= s) return s; }
+  return 0;
+}
+
+function ceilEven(v) { return Math.ceil(v/2)*2; }
+
+// Tower height verification + visual composition bar:
+//   Base Jack + Σ Standards + U-Head + Platform = Soffit
+function setTowerCheck(boxId, spanId, std) {
+  const base  = std.baseJackMm / 1000;
+  const stack = std.stdTotalM;
+  const head  = std.uheadMm / 1000;
+  const plat  = std.platformMm / 1000;
+  const ok = std.heightOk && std.baseOk && std.uheadOk && std.remOk;
+  const span = document.getElementById(spanId);
+  const box  = document.getElementById(boxId);
+  span.textContent =
+    `${base.toFixed(2)} + ${stack.toFixed(2)} + ${head.toFixed(2)} + ${plat.toFixed(2)} = ${std.towerH.toFixed(2)} m `
+    + (ok ? `✓  (target ${std.targetH.toFixed(2)} m)` : `⚠ out of range`);
+  box.className = 'derived-item wide check ' + (ok ? 'ok' : 'bad');
+
+  // stacked bar: base | standards | u-head | platform (proportional widths)
+  const total = base + stack + head + plat || 1;
+  const seg = (cls, v, lbl) => {
+    const pct = (v / total) * 100;
+    const txt = pct > 13 ? lbl : '';
+    return `<div class="tower-seg ${cls}" style="width:${pct}%" title="${lbl}">${txt}</div>`;
+  };
+  const bar = document.getElementById(boxId.replace('_box','_bar'));
+  if (bar) {
+    bar.innerHTML =
+      seg('base', base,  `Base ${Math.round(base*1000)}`) +
+      seg('std',  stack, `Standards ${stack.toFixed(1)}m`) +
+      seg('head', head,  `U-Head ${Math.round(head*1000)}`) +
+      seg('plat', plat,  `Deck ${Math.round(plat*1000)}`);
+    bar.insertAdjacentHTML('beforeend', '');
+    const legendHTML =
+      `<b><i style="background:#f59e0b"></i>Base ${Math.round(base*1000)}mm</b>` +
+      `<b><i style="background:#2563eb"></i>Standards ${stack.toFixed(2)}m</b>` +
+      `<b><i style="background:#f59e0b"></i>U-Head ${Math.round(head*1000)}mm</b>` +
+      `<b><i style="background:#059669"></i>Deck ${Math.round(plat*1000)}mm</b>`;
+    let leg = bar.nextElementSibling;
+    if (!leg || !leg.classList.contains('tower-legend')) {
+      leg = document.createElement('div'); leg.className = 'tower-legend';
+      bar.parentNode.appendChild(leg);
+    }
+    leg.innerHTML = legendHTML;
+  }
+}
+
+// Store last results
+// ── Multi-slab / multi-beam state (5 each) ──
+const NSLAB = 5, NBEAM = 5;
+let slabRes   = new Array(NSLAB).fill(null);   // computed results per slab
+let beamRes   = new Array(NBEAM).fill(null);
+let slabIn    = new Array(NSLAB).fill(null);   // saved input values per slab
+let beamIn    = new Array(NBEAM).fill(null);
+let activeSlab = 0, activeBeam = 0;
+let slabInc = new Array(NSLAB).fill(true);   // include-in-BOQ flags
+let beamInc = new Array(NBEAM).fill(true);
+
+const SLAB_FIELDS = ['s_L','s_W','s_H','s_Gl','s_Gs','s_plat'];
+const BEAM_FIELDS = ['b_L','b_H','b_Gl','b_plat'];
+const SLAB_DEFAULTS = { s_L:50, s_W:10, s_H:4.5, s_Gl:1.8, s_Gs:1.2, s_plat:250 };
+const BEAM_DEFAULTS = { b_L:70, b_H:9, b_Gl:1.8, b_plat:250 };
+
+function readFields(fields){ const o={}; fields.forEach(f=>o[f]=document.getElementById(f).value); return o; }
+function writeFields(vals){ for(const k in vals) { const el=document.getElementById(k); if(el) el.value=vals[k]; } }
+
+function selectSlab(i){
+  slabIn[activeSlab] = readFields(SLAB_FIELDS);     // save current edits
+  activeSlab = i;
+  writeFields(slabIn[i] || SLAB_DEFAULTS);
+  document.querySelectorAll('#slab-sel .subsel-pill').forEach((p,idx)=>{
+    p.classList.toggle('active', idx===i);
+    p.classList.toggle('done', !!slabRes[idx]);
+  });
+  document.getElementById('slab-in-title').textContent  = `SLAB ${i+1} — INPUTS`;
+  document.getElementById('slab-qty-title').textContent = `SLAB ${i+1} — QUANTITIES`;
+  if (slabRes[i]) calcSlab();
+  else { document.getElementById('slab-derived').style.display='none';
+         document.getElementById('slab-results').style.display='none'; }
+}
+
+function selectBeam(i){
+  beamIn[activeBeam] = readFields(BEAM_FIELDS);
+  activeBeam = i;
+  writeFields(beamIn[i] || BEAM_DEFAULTS);
+  document.querySelectorAll('#beam-sel .subsel-pill').forEach((p,idx)=>{
+    p.classList.toggle('active', idx===i);
+    p.classList.toggle('done', !!beamRes[idx]);
+  });
+  document.getElementById('beam-in-title').textContent  = `BEAM ${i+1} — INPUTS`;
+  document.getElementById('beam-qty-title').textContent = `BEAM ${i+1} — QUANTITIES`;
+  if (beamRes[i]) calcBeam();
+  else { document.getElementById('beam-derived').style.display='none';
+         document.getElementById('beam-results').style.display='none'; }
+}
+
+function markDone(selId, i){
+  const p = document.querySelectorAll('#'+selId+' .subsel-pill')[i];
+  if (p) p.classList.add('done');
+}
+
+function hasResults(){ return slabRes.some(Boolean) || beamRes.some(Boolean); }
+
+
+function calcSlab() {
+  const L  = +document.getElementById('s_L').value;
+  const W  = +document.getElementById('s_W').value;
+  const H  = +document.getElementById('s_H').value;
+  const Gl = +document.getElementById('s_Gl').value;
+  const Gs = +document.getElementById('s_Gs').value;
+  const P  = +document.getElementById('s_plat').value || 250;
+
+  const std = lookupStd(H, P);
+  if (!std) { alert('No valid Cuplock combination.\nCheck Soffit Height and Platform Depth (remaining jack take-up must be 150–800 mm).'); return; }
+
+  const remL = (L/Gl - Math.floor(L/Gl)) * Gl;
+  const remW = (W/Gs - Math.floor(W/Gs)) * Gs;
+  const Ul = Math.floor(L/Gl) + 1 + (remL > 0.6 ? 1 : 0);
+  const Us = Math.floor(W/Gs) + 1 + (remW > 0.6 ? 1 : 0);
+  const cols = Ul * Us;
+  const area = L * W;
+  const levels = Math.max(1, Math.ceil(std.stdTotalM / 1.5));   // bracing lifts along standard stack
+  const ledL = nearestLedger(Gl);
+  const ledS = nearestLedger(Gs);
+  const ledRemL = remL < 0.6 ? 0 : nearestLedger(remL);
+  const ledRemW = remW < 0.6 ? 0 : nearestLedger(remW);
+
+  const { n300, n250, n200, n150, n100, spigot, jack } = std;
+
+  // quantities
+  const q = {
+    uhead: cols,
+    basejack: cols,
+    std300: n300 * cols,
+    std250: n250 * cols,
+    std200: n200 * cols,
+    std150: n150 * cols,
+    std100: n100 * cols,
+    spigot: spigot * cols,
+    ledLong: (Ul-1)*Us*levels,
+    ledShort: (Us-1)*Ul*levels,
+    ledRemLqty: ledRemL > 0 ? Us*2*levels : 0,
+    ledRemWqty: ledRemW > 0 ? Ul*2*levels : 0,
+    beamTot: (Ul-1)*Us*2,
+    beam6: ceilEven((Ul-1)*Us*2*0.6/6),
+    beam4: ceilEven(((Ul-1)*Us*2*0.3 + ((Ul-1)*Us*2*0.6)%6)/4),
+    beam2: ceilEven(((Ul-1)*Us*2*0.1 + (((Ul-1)*Us*2*0.3 + ((Ul-1)*Us*2*0.6)%6))%4)/2),
+    ledL, ledS, ledRemL, ledRemW,
+    Ul, Us, cols, area, levels, jack,
+    stdPerCol: n300+n250+n200+n150+n100
+  };
+
+  slabRes[activeSlab] = q;
+  slabIn[activeSlab] = readFields(SLAB_FIELDS);
+  markDone('slab-sel', activeSlab);
+
+  // show derived
+  document.getElementById('d_cols').textContent = cols;
+  document.getElementById('d_area').textContent = area;
+  document.getElementById('d_lvl').textContent = levels;
+  document.getElementById('d_stdcol').textContent = q.stdPerCol;
+  document.getElementById('d_net').textContent = std.netM.toFixed(2);
+  document.getElementById('d_combo').textContent = std.combo;
+  document.getElementById('d_basejack').textContent = std.baseJackMm;
+  document.getElementById('d_uhead').textContent = std.uheadMm;
+  document.getElementById('d_spig').textContent = std.spigot;
+  document.getElementById('d_ledL').textContent = ledL;
+  setTowerCheck('d_tower_box', 'd_tower', std);
+  document.getElementById('slab-derived').style.display='block';
+
+  // build table
+  const rows = [
+    ['1','U-Head Jack (670mm)', q.uhead,'pcs'],
+    ['2','Adjustable Base Jack (670mm)', q.basejack,'pcs'],
+    ['3',`Standard 3.0m`, q.std300,'pcs'],
+    ['4',`Standard 2.5m`, q.std250,'pcs'],
+    ['5',`Standard 2.0m`, q.std200,'pcs'],
+    ['6',`Standard 1.5m`, q.std150,'pcs'],
+    ['7',`Standard 1.0m`, q.std100,'pcs'],
+    ['8','Spigot', q.spigot,'pcs'],
+    ['9',`Ledger ${ledL.toFixed(2)}m (Long)`, q.ledLong,'pcs'],
+    ['10',`Ledger ${ledS.toFixed(2)}m (Short)`, q.ledShort,'pcs'],
+    ['11',`Ledger ${ledRemL > 0 ? ledRemL.toFixed(2) : '0.00'}m (Rem-L)`, q.ledRemLqty,'pcs'],
+    ['12',`Ledger ${ledRemW > 0 ? ledRemW.toFixed(2) : '0.00'}m (Rem-S)`, q.ledRemWqty,'pcs'],
+    ['13','Alum. Beam 6.0m', q.beam6,'pcs'],
+    ['14','Alum. Beam 4.0m', q.beam4,'pcs'],
+    ['15','Alum. Beam 2.0m', q.beam2,'pcs'],
+    ['—','Aluminum Total', q.beamTot,'m'],
+  ];
+  renderQtyTable('slab-qty-table', rows);
+  document.getElementById('slab-results').style.display='block';
+  updateSummary();
+}
+
+function calcBeam() {
+  const L  = +document.getElementById('b_L').value;
+  const H  = +document.getElementById('b_H').value;
+  const Gl = +document.getElementById('b_Gl').value;
+  const P  = +document.getElementById('b_plat').value || 250;
+
+  const std = lookupStd(H, P);
+  if (!std) { alert('No valid Cuplock combination.\nCheck Soffit Height and Platform Depth (remaining jack take-up must be 150–800 mm).'); return; }
+
+  const levels = Math.max(1, Math.ceil(std.stdTotalM / 1.5));   // bracing lifts along standard stack
+  const nMain = Math.floor(L/Gl);
+  const rem = (L/Gl - nMain)*Gl;
+  const cols = (nMain+2)*2;
+  const ledBeam = nearestLedger(Gl);
+  const ledRem = rem > 0.05 ? nearestLedger(rem) : 0;
+  const { n300, n250, n200, n150, n100, spigot, jack } = std;
+  const stdPerCol = n300+n250+n200+n150+n100;
+
+  const beamTotM = nMain*4 + rem;
+
+  const q = {
+    uhead: cols, basejack: cols,
+    std300: n300*cols, std250: n250*cols, std200: n200*cols,
+    std150: n150*cols, std100: n100*cols,
+    spigot: spigot*cols,
+    ledLong: nMain*2*levels,
+    ledCross: (nMain+2)*levels,
+    ledRem: rem > 0.05 ? 2*levels : 0,
+    beamTot: beamTotM,
+    beam6: ceilEven(beamTotM*0.6/6),
+    beam4: ceilEven((beamTotM*0.3+(beamTotM*0.6)%6)/4),
+    beam2: ceilEven((beamTotM*0.1+((beamTotM*0.3+(beamTotM*0.6)%6)%4))/2),
+    ledBeam, nMain, rem, cols, levels, jack, stdPerCol
+  };
+
+  beamRes[activeBeam] = q;
+  beamIn[activeBeam] = readFields(BEAM_FIELDS);
+  markDone('beam-sel', activeBeam);
+
+  document.getElementById('bd_cols').textContent = cols;
+  document.getElementById('bd_lvl').textContent = levels;
+  document.getElementById('bd_stdcol').textContent = stdPerCol;
+  document.getElementById('bd_nm').textContent = nMain;
+  document.getElementById('bd_net').textContent = std.netM.toFixed(2);
+  document.getElementById('bd_combo').textContent = std.combo;
+  document.getElementById('bd_basejack').textContent = std.baseJackMm;
+  document.getElementById('bd_uhead').textContent = std.uheadMm;
+  document.getElementById('bd_spig').textContent = std.spigot;
+  document.getElementById('bd_rem').textContent = rem.toFixed(2);
+  setTowerCheck('bd_tower_box', 'bd_tower', std);
+  document.getElementById('beam-derived').style.display='block';
+
+  const rows = [
+    ['1','U-Head Jack (670mm)', q.uhead,'pcs'],
+    ['2','Adjustable Base Jack (670mm)', q.basejack,'pcs'],
+    ['3','Standard 3.0m', q.std300,'pcs'],
+    ['4','Standard 2.5m', q.std250,'pcs'],
+    ['5','Standard 2.0m', q.std200,'pcs'],
+    ['6','Standard 1.5m', q.std150,'pcs'],
+    ['7','Standard 1.0m', q.std100,'pcs'],
+    ['8','Spigot', q.spigot,'pcs'],
+    ['9',`Ledger ${ledBeam.toFixed(2)}m (Longitudinal ×2)`, q.ledLong,'pcs'],
+    ['10','Ledger 0.60m (Cross)', q.ledCross,'pcs'],
+    ['11',`Ledger ${ledRem.toFixed(2)}m (Remainder)`, q.ledRem,'pcs'],
+    ['12','Alum. Beam 6.0m', q.beam6,'pcs'],
+    ['13','Alum. Beam 4.0m', q.beam4,'pcs'],
+    ['14','Alum. Beam 2.0m', q.beam2,'pcs'],
+    ['—','Aluminum Total', beamTotM.toFixed(1),'m'],
+  ];
+  renderQtyTable('beam-qty-table', rows);
+  document.getElementById('beam-results').style.display='block';
+  updateSummary();
+}
+
+function renderQtyTable(id, rows) {
+  const el = document.getElementById(id);
+  const header = `<div class="qty-row header-row-t">
+    <span style="width:22px">No.</span>
+    <span style="flex:1">Item</span>
+    <span style="min-width:56px;text-align:right">Qty</span>
+    <span style="min-width:26px;margin-left:6px">Unit</span>
+  </div>`;
+  const body = rows.map(([n,name,qty,unit],i) => {
+    const isZero = qty===0||qty==='0';
+    return `<div class="qty-row" style="animation-delay:${i*0.04}s">
+      <div class="qty-num">${n}</div>
+      <div class="qty-name">${name}</div>
+      <div class="qty-val ${isZero?'zero':''}">${qty}</div>
+      <div class="qty-unit">${unit}</div>
+    </div>`;
+  }).join('');
+  el.innerHTML = header + body;
+}
+
+// ── Waste factor ──
+let wasteFactor = 0;
+function setWaste(w) {
+  wasteFactor = w;
+  document.querySelectorAll('.waste-pill').forEach(p => p.classList.toggle('active', +p.dataset.w === w));
+  if (hasResults()) updateSummary();
+}
+
+// Sum every numeric field across results that are calculated AND included
+function aggregate(arr, inc) {
+  const out = {};
+  arr.forEach((r, i) => { if (r && inc[i]) for (const k in r) if (typeof r[k] === 'number') out[k] = (out[k]||0) + r[k]; });
+  return out;
+}
+
+// chips to pick which calculated slabs/beams feed the BOQ
+function renderInclChips() {
+  const box = document.getElementById('incl-chips');
+  const title = document.getElementById('incl-title');
+  let html = '';
+  slabRes.forEach((r, i) => { if (r) html +=
+    `<div class="subsel-pill incl-chip ${slabInc[i]?'on':'off'}" onclick="toggleIncl('slab',${i})">SLAB ${i+1}</div>`; });
+  beamRes.forEach((r, i) => { if (r) html +=
+    `<div class="subsel-pill incl-chip ${beamInc[i]?'on':'off'}" onclick="toggleIncl('beam',${i})">BEAM ${i+1}</div>`; });
+  box.innerHTML = html;
+  const show = html !== '';
+  box.style.display = show ? 'flex' : 'none';
+  title.style.display = show ? 'block' : 'none';
+}
+
+function toggleIncl(kind, i) {
+  if (kind === 'slab') slabInc[i] = !slabInc[i];
+  else beamInc[i] = !beamInc[i];
+  updateSummary();
+}
+
+function updateSummary() {
+  if (!hasResults()) return;
+  renderInclChips();
+  const s = aggregate(slabRes, slabInc);          // included slabs combined
+  const b = aggregate(beamRes, beamInc);          // included beams combined
+  const nS = slabRes.filter((r,i)=>r && slabInc[i]).length;
+  const nB = beamRes.filter((r,i)=>r && beamInc[i]).length;
+  if (nS + nB === 0) {
+    window.boqData = null;
+    document.getElementById('summary-content').innerHTML =
+      `<div style="text-align:center; padding:34px 20px; color:var(--steel)">
+        <div style="font-size:34px; margin-bottom:10px">☑️</div>
+        <div style="font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:1.5px">SELECT AT LEAST ONE SLAB OR BEAM ABOVE</div>
+      </div>`;
+    return;
+  }
+  const S = (v) => v||0;
+  const mul = 1 + wasteFactor/100;
+  const boqLbl = wasteFactor > 0 ? `BOQ +${wasteFactor}%` : 'BOQ';
+
+  const items = [
+    ['U-Head Jack (670mm)', S(s.uhead), S(b.uhead)],
+    ['Adjustable Base Jack (670mm)', S(s.basejack), S(b.basejack)],
+    ['Standard 3.0m', S(s.std300), S(b.std300)],
+    ['Standard 2.5m', S(s.std250), S(b.std250)],
+    ['Standard 2.0m', S(s.std200), S(b.std200)],
+    ['Standard 1.5m', S(s.std150), S(b.std150)],
+    ['Standard 1.0m', S(s.std100), S(b.std100)],
+    ['Spigot', S(s.spigot), S(b.spigot)],
+    ['Ledger (Long/Main)', S(s.ledLong), S(b.ledLong)+S(b.ledCross)],
+    ['Ledger (Short)', S(s.ledShort), 0],
+    ['Ledger (Remainders)', S(s.ledRemLqty)+S(s.ledRemWqty), S(b.ledRem)],
+    ['Alum. Beam 6.0m', S(s.beam6), S(b.beam6)],
+    ['Alum. Beam 4.0m', S(s.beam4), S(b.beam4)],
+    ['Alum. Beam 2.0m', S(s.beam2), S(b.beam2)],
+  ];
+
+  // BOQ data (pcs → round up with waste); stored for Excel export
+  const boqItems = items.map(([name, sv, bv]) => {
+    const sub = sv + bv;
+    return { name, slab: sv, beam: bv, sub, boq: Math.ceil(sub * mul), unit: 'pcs' };
+  });
+  const aluSub = (typeof s.beamTot==='number'?s.beamTot:0) + (typeof b.beamTot==='number'?b.beamTot:0);
+  const alu = {
+    name: 'Aluminum Beam — Total Length', unit: 'm',
+    slab: S(s.beamTot), beam: b.beamTot ? +b.beamTot.toFixed(1) : 0,
+    sub: +aluSub.toFixed(1), boq: +(aluSub * mul).toFixed(1)
+  };
+  window.boqData = { items: boqItems, alu, nS, nB };
+
+  let html = `<div style="font-size:11px;color:var(--steel);font-family:'Roboto Mono',monospace;margin:-4px 0 10px;">Aggregated from ${nS} slab${nS!==1?'s':''} + ${nB} beam${nB!==1?'s':''}</div>
+  <div class="qty-table">
+    <div class="qty-row header-row-t">
+      <span style="flex:1">Item</span>
+      <span style="width:42px;text-align:right">SLABS</span>
+      <span style="width:42px;text-align:right">BEAMS</span>
+      <span style="width:54px;text-align:right;color:var(--accent)">${boqLbl}</span>
+    </div>`;
+
+  boqItems.forEach((it, i) => {
+    html += `<div class="qty-row" style="animation-delay:${i*0.04}s; gap:0;">
+      <div class="qty-name" style="font-size:12px">${it.name}</div>
+      <div style="width:42px;text-align:right;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--text2)">${it.slab||'—'}</div>
+      <div style="width:42px;text-align:right;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--text2)">${it.beam||'—'}</div>
+      <div style="width:54px;text-align:right;font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;color:${it.boq>0?'var(--green)':'var(--steel)'}">${it.boq||'—'}</div>
+    </div>`;
+  });
+
+  html += `<div class="qty-row" style="background:rgba(245,158,11,0.06); gap:0;">
+    <div class="qty-name" style="font-size:12px;color:var(--accent)">${alu.name} (m)</div>
+    <div style="width:42px;text-align:right;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--text2)">${alu.slab||'—'}</div>
+    <div style="width:42px;text-align:right;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--text2)">${alu.beam||'—'}</div>
+    <div style="width:54px;text-align:right;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--accent)">${alu.boq}</div>
+  </div>
+  </div>`;
+
+  document.getElementById('summary-content').innerHTML = html;
+}
+
+// ── Self-contained .xlsx export (no external library, works offline) ──
+const _CRC = (() => { const t = new Uint32Array(256);
+  for (let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? (0xEDB88320^(c>>>1)) : (c>>>1); t[n]=c>>>0; } return t; })();
+function _crc32(b){ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=_CRC[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+
+function _zipStore(files) {                       // files: [{name, data:Uint8Array}] → Blob (ZIP, stored)
+  const parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = new TextEncoder().encode(f.name), crc = _crc32(f.data), sz = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint32(14,crc,true);
+    lh.setUint32(18,sz,true); lh.setUint32(22,sz,true); lh.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(lh.buffer), name, f.data);
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true); cd.setUint16(4,20,true); cd.setUint16(6,20,true);
+    cd.setUint32(16,crc,true); cd.setUint32(20,sz,true); cd.setUint32(24,sz,true);
+    cd.setUint16(28,name.length,true); cd.setUint32(42,offset,true);
+    central.push(new Uint8Array(cd.buffer), name);
+    offset += 30 + name.length + sz;
+  }
+  let cdSize = 0; central.forEach(p => cdSize += p.length);
+  const eo = new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,files.length,true); eo.setUint16(10,files.length,true);
+  eo.setUint32(12,cdSize,true); eo.setUint32(16,offset,true);
+  return new Blob([...parts, ...central, new Uint8Array(eo.buffer)],
+    { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const _U8 = s => new TextEncoder().encode(s);
+const _xe = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function _col(c){ let s=''; c++; while(c>0){ const m=(c-1)%26; s=String.fromCharCode(65+m)+s; c=(c-m-1)/26; } return s; }
+
+function exportBOQ() {
+  if (!window.boqData) { alert('Calculate Slab & Beam first, then export.'); return; }
+  try {
+    const val = id => (document.getElementById(id).value || '').trim();
+    const pName = val('p_name'), pClient = val('p_client'), pLoc = val('p_loc');
+    const pRev = val('p_rev') || 'R0';
+    const pDate = val('p_date') || new Date().toISOString().slice(0,10);
+    const w = wasteFactor;
+
+    // cell builders:  s=string  n=number  f=formula(+cached value)   style index
+    const S=(v,st)=>({k:'s',v,st}), N=(v,st)=>({k:'n',v,st}), F=(f,v,st)=>({k:'f',f,v,st});
+    const rows = [];
+    rows.push([S('MANAR ALESKAN — TRADE & CONTRACTING',2)]);
+    rows.push([S('CUPLOCK FORMWORK — BILL OF QUANTITIES (BOQ)',1)]);
+    rows.push([]);
+    rows.push([S('Project Name',1), S(pName)]);
+    rows.push([S('Client Name',1),  S(pClient)]);
+    rows.push([S('Location',1),      S(pLoc)]);
+    rows.push([S('Revision No.',1),  S(pRev)]);
+    rows.push([S('Date',1),          S(pDate)]);
+    rows.push([S('Waste Factor',1),  S(w + '%')]);
+    const nS = window.boqData.nS, nB = window.boqData.nB;
+    rows.push([S('Scope',1), S(`${nS} slab(s) + ${nB} beam(s)`)]);
+    rows.push([]);
+    rows.push(['No.','Description','Unit','Slabs Qty','Beams Qty','Subtotal','Waste %','BOQ Qty'].map(h=>S(h,3)));
+
+    const steel = window.boqData.items, alu = window.boqData.alu;
+    const firstRow = rows.length + 1;             // Excel row of first item
+    let n = 1;
+    steel.forEach(it => {
+      const r = rows.length + 1;
+      rows.push([ N(n++,4), S(it.name,4), S(it.unit,4), N(it.slab,4), N(it.beam,4),
+        F(`D${r}+E${r}`, it.sub, 4), N(w,4),
+        F(`ROUNDUP(F${r}*(1+G${r}/100),0)`, it.boq, 5) ]);
+    });
+    const steelEnd = rows.length;                 // Excel row of last steel item
+    const ar = rows.length + 1;
+    rows.push([ N(n++,4), S(alu.name,4), S(alu.unit,4), N(alu.slab,4), N(alu.beam,4),
+      F(`D${ar}+E${ar}`, alu.sub, 4), N(w,4),
+      F(`ROUND(F${ar}*(1+G${ar}/100),1)`, alu.boq, 5) ]);
+
+    const sumD = steel.reduce((a,b)=>a+b.slab,0), sumE = steel.reduce((a,b)=>a+b.beam,0);
+    const sumF = steel.reduce((a,b)=>a+b.sub,0),  sumH = steel.reduce((a,b)=>a+b.boq,0);
+    rows.push([ {}, S('TOTAL — Steel Material (pcs)',5), {}, {},
+      F(`SUM(E${firstRow}:E${steelEnd})`, sumE, 5),
+      F(`SUM(F${firstRow}:F${steelEnd})`, sumF, 5),
+      {},
+      F(`SUM(H${firstRow}:H${steelEnd})`, sumH, 5) ]);
+    // (Slab total under column D)
+    rows[rows.length-1][3] = F(`SUM(D${firstRow}:D${steelEnd})`, sumD, 5);
+
+    // ---- worksheet xml ----
+    let sd = '';
+    rows.forEach((row, i) => {
+      const r = i + 1; let cells = '';
+      row.forEach((c, ci) => {
+        if (!c || !c.k) return;
+        const addr = _col(ci) + r, st = c.st ? ` s="${c.st}"` : '';
+        if (c.k === 's') cells += `<c r="${addr}"${st} t="inlineStr"><is><t xml:space="preserve">${_xe(c.v)}</t></is></c>`;
+        else if (c.k === 'n') cells += `<c r="${addr}"${st}><v>${c.v}</v></c>`;
+        else cells += `<c r="${addr}"${st}><f>${_xe(c.f)}</f>${c.v!=null?`<v>${c.v}</v>`:''}</c>`;
+      });
+      sd += `<row r="${r}">${cells}</row>`;
+    });
+    const sheet =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>`
++`<col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/>`
++`<col min="3" max="3" width="7" customWidth="1"/><col min="4" max="6" width="11" customWidth="1"/>`
++`<col min="7" max="7" width="9" customWidth="1"/><col min="8" max="8" width="12" customWidth="1"/></cols>`
++`<sheetData>${sd}</sheetData><mergeCells count="2"><mergeCell ref="A1:H1"/><mergeCell ref="A2:H2"/></mergeCells></worksheet>`;
+
+    const styles =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
++`<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font>`
++`<font><b/><sz val="11"/><name val="Calibri"/></font>`
++`<font><b/><sz val="14"/><color rgb="FF1E3A5F"/><name val="Calibri"/></font>`
++`<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>`
++`<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>`
++`<fill><patternFill patternType="solid"><fgColor rgb="FFD97706"/><bgColor indexed="64"/></patternFill></fill></fills>`
++`<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>`
++`<border><left style="thin"><color rgb="FFD0D0D0"/></left><right style="thin"><color rgb="FFD0D0D0"/></right>`
++`<top style="thin"><color rgb="FFD0D0D0"/></top><bottom style="thin"><color rgb="FFD0D0D0"/></bottom><diagonal/></border></borders>`
++`<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
++`<cellXfs count="6">`
++`<xf xfId="0" fontId="0" fillId="0" borderId="0"/>`
++`<xf xfId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/>`
++`<xf xfId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>`
++`<xf xfId="0" fontId="3" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center"/></xf>`
++`<xf xfId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"/>`
++`<xf xfId="0" fontId="1" fillId="0" borderId="1" applyFont="1" applyBorder="1"/></cellXfs>`
++`<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+    const wbXml =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="BOQ" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+    const wbRels =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+    const rootRels =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+    const ctypes =
+`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+
+    const blob = _zipStore([
+      { name:'[Content_Types].xml',        data:_U8(ctypes) },
+      { name:'_rels/.rels',                data:_U8(rootRels) },
+      { name:'xl/workbook.xml',            data:_U8(wbXml) },
+      { name:'xl/_rels/workbook.xml.rels', data:_U8(wbRels) },
+      { name:'xl/styles.xml',              data:_U8(styles) },
+      { name:'xl/worksheets/sheet1.xml',   data:_U8(sheet) },
+    ]);
+
+    const safe = (pName || 'Project').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,40);
+    const fname = `BOQ_${safe}_${pDate}.xlsx`;
+    saveBlob(blob, fname);
+  } catch (err) {
+    alert('Export failed: ' + err.message);
+  }
+}
+
+// Robust save for mobile + desktop:
+//   1) native share sheet (best on phones / installed PWAs)
+//   2) classic <a download>
+//   3) open blob in a new tab (last resort)
+function saveBlob(blob, fname) {
+  const type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  try {
+    const file = new File([blob], fname, { type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: fname })
+        .catch(() => anchorSave(blob, fname));
+      return;
+    }
+  } catch (e) { /* fall through */ }
+  anchorSave(blob, fname);
+}
+
+function anchorSave(blob, fname) {
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    if ('download' in a) {
+      a.href = url; a.download = fname; a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    } else {
+      window.open(url, '_blank');          // browser has no download support → open to save manually
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (e) {
+    alert('Could not save the file on this browser. Try opening the app in Chrome.');
+  }
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const names = ['slab','beam','summary','info'];
+    t.classList.toggle('active', names[i]===tab);
+  });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+tab).classList.add('active');
+}
+
+// Splash → App
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('splash').style.display='none';
+      document.getElementById('app').classList.add('show');
+    }, 500);
+  }, 2000);
+});
+
+// Auto-calculate on load
+window.addEventListener('load', () => {
+  const dt = document.getElementById('p_date');
+  if (dt && !dt.value) dt.value = new Date().toISOString().slice(0,10);
+  setTimeout(() => { calcSlab(); calcBeam(); }, 2100);
+});
+</script>
+</body>
+</html>
